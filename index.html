@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Escola do Campo | Saber da Terra</title>
+    <!-- Google Fonts: combinação acolhedora e rústica -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (gratuito) para ícones naturais -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fefaf0;
+            color: #2c2b26;
+            scroll-behavior: smooth;
+            line-height: 1.5;
+        }
+
+        /* Variáveis com tons de terra e colheita */
+        :root {
+            --verde-campo: #3e6b3c;
+            --verde-claro: #6a9c5b;
+            --terra: #b87c4f;
+            --palha: #f7f1e0;
+            --cinza-argila: #5e5b52;
+            --sombra-suave: 0 12px 28px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Container padrão */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* HEADER + NAVBAR */
+        .header {
+            background: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(2px);
+            background-color: rgba(255, 253, 245, 0.96);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: 1.8rem;
+            color: var(--verde-campo);
+            letter-spacing: -0.3px;
+        }
+        .logo p {
+            font-size: 0.75rem;
+            color: var(--terra);
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #2c3a2b;
+            transition: 0.2s;
+            font-size: 1rem;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+        }
+        .nav-links a:hover {
+            color: var(--verde-campo);
+            border-bottom-color: var(--verde-claro);
+        }
+
+        /* Menu mobile responsivo */
+        .menu-icon {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--verde-campo);
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(107deg, rgba(62,107,60,0.75) 0%, rgba(106,156,91,0.65) 100%), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=2070&auto=format') center/cover no-repeat;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background-attachment: fixed;
+        }
+        .hero-content {
+            max-width: 700px;
+            color: white;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+        .hero-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+        .btn {
+            background-color: var(--terra);
+            color: white;
+            border: none;
+            padding: 0.9rem 2.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.25s;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .btn:hover {
+            background-color: #9b5e34;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            margin-left: 1rem;
+        }
+        .btn-outline:hover {
+            background: white;
+            color: var(--verde-campo);
+            border-color: white;
+        }
+
+        /* Seções comuns */
+        section {
+            padding: 5rem 0;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.3rem;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: #2c4b2a;
+            position: relative;
+        }
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--terra);
+            margin: 0.8rem auto 0;
+            border-radius: 5px;
+        }
+
+        /* Sobre */
+        .sobre-grid {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .sobre-texto {
+            flex: 1;
+        }
+        .sobre-texto p {
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+            color: #3b3a36;
+        }
+        .sobre-texto h3 {
+            color: var(--verde-campo);
+            margin: 1.2rem 0 0.5rem;
+            font-weight: 600;
+        }
+        .sobre-img {
+            flex: 1;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: var(--sombra-suave);
+        }
+        .sobre-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.4s;
+        }
+        .sobre-img:hover img {
+            transform: scale(1.02);
+        }
+
+        /* Cards de atividades */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        .card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            text-align: center;
+            padding: 1.5rem 1.2rem 2rem;
+            border: 1px solid #ede6d8;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+            border-color: var(--verde-claro);
+        }
+        .card-icon {
+            font-size: 2.8rem;
+            color: var(--verde-campo);
+            margin-bottom: 1rem;
+        }
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: #2c4b2a;
+        }
+        .card p {
+            color: #5e5b52;
+        }
+
+        /* Valores / diferenciais */
+        .valores {
+            background: #f3efdf;
+        }
+        .valores-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            justify-content: center;
+        }
+        .valor-item {
+            background: white;
+            border-radius: 50px 20px 50px 20px;
+            padding: 2rem 1.8rem;
+            text-align: center;
+            width: 260px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+            transition: 0.2s;
+        }
+        .valor-item i {
+            font-size: 2.3rem;
+            color: var(--terra);
+            margin-bottom: 1rem;
+        }
+        .valor-item h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Depoimento simples */
+        .depoimento {
+            background: url('https://images.unsplash.com/photo-1523348837708-15d4a6cfd86e?q=80&w=2070&auto=format') center/cover no-repeat fixed;
+            background-blend-mode: overlay;
+            background-color: rgba(60, 80, 45, 0.75);
+            color: white;
+            text-align: center;
+            padding: 5rem 0;
+        }
+        .depoimento blockquote {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.4rem;
+            font-style: italic;
+            font-weight: 400;
+            font-family: 'Playfair Display', serif;
+        }
+        .depoimento span {
+            display: block;
+            margin-top: 1.2rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        /* Contato & rodapé */
+        .contato-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            justify-content: space-between;
+        }
+        .info-contato {
+            flex: 1;
+        }
+        .info-contato h3 {
+            font-size: 1.6rem;
+            color: var(--verde-campo);
+            margin-bottom: 1rem;
+        }
+        .info-contato p {
+            margin: 0.8rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .info-contato i {
+            width: 28px;
+            color: var(--terra);
+        }
+        .formulario {
+            flex: 1;
+            background: white;
+            padding: 2rem;
+            border-radius: 32px;
+            box-shadow: var(--sombra-suave);
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd2c0;
+            border-radius: 40px;
+            font-family: 'Inter', sans-serif;
+            background: #fefcf7;
+            transition: 0.2s;
+        }
+        .form-group textarea {
+            border-radius: 24px;
+            resize: vertical;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--verde-claro);
+            box-shadow: 0 0 0 2px rgba(106,156,91,0.2);
+        }
+        button[type="submit"] {
+            background: var(--verde-campo);
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button[type="submit"]:hover {
+            background: #2e5530;
+        }
+
+        /* rodapé */
+        footer {
+            background: #2b3929;
+            color: #e2e0d4;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .social i {
+            font-size: 1.5rem;
+            margin: 0 0.6rem;
+            color: #cbbb9e;
+            transition: 0.2s;
+        }
+        .social i:hover {
+            color: white;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 860px) {
+            .menu-icon {
+                display: block;
+            }
+            .nav-links {
+                position: fixed;
+                top: 75px;
+                left: -100%;
+                background: white;
+                width: 80%;
+                height: calc(100vh - 75px);
+                flex-direction: column;
+                align-items: center;
+                justify-content: start;
+                padding-top: 3rem;
+                gap: 2rem;
+                transition: 0.3s;
+                box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+                z-index: 99;
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .hero-content h2 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 1.9rem;
+            }
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 0.8rem;
+                display: inline-block;
+            }
+            .hero-content .btn-group {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+        @media (max-width: 560px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+            .navbar {
+                flex-wrap: nowrap;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <h1>🌾 Saber da Terra</h1>
+                <p>Escola do Campo • Educação viva</p>
+            </div>
+            <div class="menu-icon" id="menuIcon">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#atividades">Atividades</a></li>
+                <li><a href="#valores">Valores</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero / Home -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h2>Raízes no campo,<br> asas para o futuro</h2>
+            <p>Uma escola que cultiva conhecimento, respeito pela terra e pertencimento. Ensino contextualizado, vivência agroecológica e formação integral.</p>
+            <div class="btn-group">
+                <a href="#sobre" class="btn">Conheça nossa história</a>
+                <a href="#contato" class="btn btn-outline">Matrículas abertas</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre a escola -->
+    <section id="sobre">
+        <div class="container">
+            <h2 class="section-title">Nossa essência campesina</h2>
+            <div class="sobre-grid">
+                <div class="sobre-texto">
+                    <p>Fundada há mais de 20 anos na comunidade rural de Terra Nova, a <strong>Escola Saber da Terra</strong> nasceu do sonho de oferecer uma educação que valoriza os saberes do campo, o cuidado com a biodiversidade e a autonomia dos estudantes. Nossa pedagogia integra os ciclos da natureza, a cultura local e os conhecimentos científicos.</p>
+                    <p>🌱 <strong>Metodologia ativa</strong> – Aprendizado através de projetos como horta pedagógica, manejo sustentável, artesanato e roda de saberes com mestres da comunidade.</p>
+                    <p>📚 <strong>Currículo contextualizado</strong> – Língua portuguesa, matemática, ciências da natureza e humanidades sempre conectados à realidade rural e ao bioma regional.</p>
+                    <h3><i class="fas fa-seedling"></i> Nossa missão</h3>
+                    <p>Formar cidadãos críticos, criativos e comprometidos com o desenvolvimento sustentável do campo, fortalecendo a agricultura familiar e o bem viver.</p>
+                </div>
+                <div class="sobre-img">
+                    <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?q=80&w=2070&auto=format" alt="Crianças na horta escolar" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Atividades principais (cards) -->
+    <section id="atividades" style="background-color: #fef9ef;">
+        <div class="container">
+            <h2 class="section-title">Vivências do campo</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-tractor"></i></div>
+                    <h3>Horta & Agroecologia</h3>
+                    <p>Planejamento, plantio e colheita orgânica. Consciência alimentar e compostagem.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-hand-sparkles"></i></div>
+                    <h3>Artesanato rural</h3>
+                    <p>Fibras naturais, cerâmica, tecelagem e reaproveitamento de materiais, valorizando cultura local.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>Trilhas ecológicas</h3>
+                    <p>Reconhecimento da fauna/flora, nascentes e educação ambiental no entorno da escola.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-chalkboard-user"></i></div>
+                    <h3>Roda de saberes</h3>
+                    <p>Troca de conhecimentos com agricultores, benzedeiras e lideranças da comunidade.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Valores / Diferenciais -->
+    <section id="valores" class="valores">
+        <div class="container">
+            <h2 class="section-title">Nossos pilares</h2>
+            <div class="valores-grid">
+                <div class="valor-item">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <h4>Respeito à terra</h4>
+                    <p>Educação sustentável que une prática e consciência ecológica.</p>
+                </div>
+                <div class="valor-item">
+                    <i class="fas fa-people-arrows"></i>
+                    <h4>Comunidade ativa</h4>
+                    <p>Famílias participam da gestão e da vida escolar cotidiana.</p>
+                </div>
+                <div class="valor-item">
+                    <i class="fas fa-brain"></i>
+                    <h4>Protagonismo infantil</h4>
+                    <p>Crianças como protagonistas da própria aprendizagem, na colheita e na pesquisa.</p>
+                </div>
+                <div class="valor-item">
+                    <i class="fas fa-tree"></i>
+                    <h4>Cultura camponesa</h4>
+                    <p>Preservação das tradições, festas juninas, cantigas e histórias do campo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimento inspirador -->
+    <section class="depoimento">
+        <div class="container">
+            <blockquote>
+                “Meu filho aprendeu a plantar sua própria horta, a ler o tempo pelas nuvens e a respeitar o ciclo da vida. A Escola Saber da Terra transformou nossa relação com a natureza.”
+                <span>— Maria Aparecida, mãe de aluno e agricultora familiar</span>
+            </blockquote>
+        </div>
+    </section>
+
+    <!-- Contato e formulário -->
+    <section id="contato">
+        <div class="container">
+            <h2 class="section-title">Venha semear conosco</h2>
+            <div class="contato-flex">
+                <div class="info-contato">
+                    <h3><i class="fas fa-map-marker-alt"></i> Nossa sede</h3>
+                    <p><i class="fas fa-location-dot"></i> Estrada do Rochedo, km 7 – Zona Rural, Município Campo Alegre – MG</p>
+                    <p><i class="fas fa-phone-alt"></i> (35) 98877-5544</p>
+                    <p><i class="fas fa-envelope"></i> contato@saberdaterra.edu.br</p>
+                    <p><i class="fas fa-clock"></i> Segunda a Sexta, 7h30 às 17h | Atendimento à comunidade</p>
+                    <div style="margin-top: 1.8rem;">
+                        <p><strong>📢 Matrículas 2026:</strong> turmas de Educação Infantil ao 9º ano do Fundamental. Transporte escolar rural disponível.</p>
+                    </div>
+                </div>
+                <div class="formulario">
+                    <h3 style="margin-bottom: 1rem; color: #3e6b3c;">Fale com a gente</h3>
+                    <form id="contactForm" action="#" method="post">
+                        <div class="form-group">
+                            <input type="text" placeholder="Seu nome completo" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="E-mail para contato" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Telefone / WhatsApp">
+                        </div>
+                        <div class="form-group">
+                            <textarea rows="3" placeholder="Gostaria de saber mais sobre... (matrícula, parceria, visita)"></textarea>
+                        </div>
+                        <button type="submit">Enviar mensagem <i class="fas fa-paper-plane"></i></button>
+                    </form>
+                    <p style="margin-top: 1rem; font-size: 0.8rem; color:#7e6b54;">*Respondemos em até 2 dias úteis, com muito carinho do campo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container footer-content">
+        <p>🌿 Escola do Campo Saber da Terra – Cultivando saber e pertencimento desde 2003</p>
+        <div class="social">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p><i class="far fa-copyright"></i> 2025 • Todos os saberes da terra florescem</p>
+    </div>
+</footer>
+
+<!-- script simples para menu mobile -->
+<script>
+    const menuIcon = document.getElementById('menuIcon');
+    const navLinks = document.getElementById('navLinks');
+
+    if (menuIcon) {
+        menuIcon.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    }
+
+    // Fechar menu ao clicar em link (mobile)
+    const navItems = document.querySelectorAll('.nav-links a');
+    navItems.forEach(link => {
+        link.addEventListener('click', () => {
+            if (navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+            }
+        });
+    });
+
+    // apenas alerta de demonstração para o formulário
+    const form = document.getElementById('contactForm');
+    if (form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('✨ Mensagem enviada com sucesso! Em breve a comunidade escolar do campo responderá com todo carinho. 🌻');
+            form.reset();
+        });
+    }
+</script>
+</body>
+</html>
